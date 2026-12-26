@@ -1,0 +1,33 @@
+#!/bin/sh
+set -eu
+
+settings=/etc/calamares/settings.conf
+# The image already contains both the bootloader binaries and encryption tools.
+# Install from the live filesystem without fetching packages during setup.
+sed -i \
+    -e 's/^branding: debian$/branding: skye-daniela/' \
+    -e 's/^prompt-install: false$/prompt-install: true/' \
+    -e '/^  - bootloader-config$/d' \
+    -e '/^  - sources-media$/d' \
+    -e '/^  - sources-media-unmount$/d' \
+    "$settings"
+grep -qx 'branding: skye-daniela' "$settings"
+grep -qx 'prompt-install: true' "$settings"
+# APT in the target has no package index during an offline installation.
+# Only ask it to remove packages actually present on this image.
+{
+    printf '%s\n' 'backend: apt' '' 'operations:' '  - remove:'
+    for package in live-boot live-config live-config-systemd live-tools calamares calamares-settings-debian; do
+        status=$(dpkg-query -W -f='${db:Status-Abbrev}' "$package" 2>/dev/null) || continue
+        case "$status" in
+            ii*) printf '      - %s\n' "$package" ;;
+        esac
+    done
+} > /etc/calamares/modules/packages.conf
+
+launcher=/usr/share/applications/calamares-install-debian.desktop
+sed -i \
+    -e 's/^Name=.*/Name=Instalar Skye Daniela Linux/' \
+    -e 's/^Comment=.*/Comment=Instala Aurora en el disco de este equipo/' \
+    -e 's/^Icon=.*/Icon=skye-daniela/' \
+    "$launcher"

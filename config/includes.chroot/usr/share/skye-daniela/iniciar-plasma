@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+state=${XDG_STATE_HOME:-"$HOME/.local/state"}/skye-daniela
+test ! -f "$state/plasma-aplicado" || exit 0
+wallpaper=/usr/share/backgrounds/skye-daniela/skye-bajo-la-aurora.jpg
+
+# Plasma starts the shell and XDG autostart applications concurrently.
+for attempt in 1 2 3 4 5; do
+    if plasma-apply-wallpaperimage "$wallpaper"; then
+        dbus-send --session --print-reply --dest=org.kde.plasmashell /PlasmaShell \
+            org.kde.PlasmaShell.evaluateScript 'string:for (let panel of panels()) {
+                for (let widget of panel.widgets()) {
+                    if (widget.type === "org.kde.plasma.kickoff") {
+                        widget.currentConfigGroup = ["General"];
+                        widget.writeConfig("icon", "skye-daniela");
+                    }
+                }
+            }' >/dev/null
+        mkdir -p "$state"
+        touch "$state/plasma-aplicado"
+        exit 0
+    fi
+    sleep 2
+done
+exit 1

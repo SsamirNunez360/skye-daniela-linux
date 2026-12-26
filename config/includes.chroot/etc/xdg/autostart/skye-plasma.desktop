@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Aspecto inicial de Aurora
+Exec=/usr/share/skye-daniela/iniciar-plasma
+OnlyShowIn=KDE;
+NoDisplay=true

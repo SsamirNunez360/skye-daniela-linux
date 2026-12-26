@@ -1,0 +1,33 @@
+---
+componentName: skye-daniela
+welcomeStyleCalamares: true
+welcomeExpandingLogo: false
+windowExpanding: normal
+windowSize: 900px,640px
+windowPlacement: center
+
+strings:
+    productName: Skye Daniela Linux
+    shortProductName: Skye Daniela Linux
+    version: "0.2"
+    shortVersion: "0.2"
+    versionedName: Skye Daniela Linux 0.2 (Aurora)
+    shortVersionedName: Aurora 0.2
+    bootloaderEntryName: Skye Daniela Linux
+
+sidebar: widget
+navigation: widget
+
+images:
+    productLogo: skye.png
+    productIcon: skye.png
+    productWelcome: skye.png
+
+style:
+    SidebarBackground: "#101b31"
+    SidebarText: "#eaf4fa"
+    SidebarTextCurrent: "#ffffff"
+    SidebarBackgroundCurrent: "#075d73"
+
+slideshow:
+    - /usr/share/backgrounds/skye-daniela/skye-bajo-la-aurora.jpg

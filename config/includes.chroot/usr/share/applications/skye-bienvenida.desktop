@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Bienvenida a Skye Daniela Linux
+Comment=Conoce Aurora y su escritorio KDE Plasma
+Exec=zenity --text-info --title="Skye Daniela Linux" --filename=/usr/share/skye-daniela/bienvenida.txt --width=560 --height=350
+Icon=skye-daniela
+Terminal=false
+Categories=Utility;

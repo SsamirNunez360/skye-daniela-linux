@@ -1,0 +1,9 @@
+Bienvenida a Skye Daniela Linux
+
+Esta distribución lleva el nombre de la mascota de mi hermana menor.
+
+Aurora combina Debian 13 con el escritorio KDE Plasma. Abre el menú de aplicaciones para usar Firefox, administrar tus archivos con Dolphin o trabajar con LibreOffice.
+
+Si arrancaste desde la ISO, busca «Instalar Skye Daniela Linux» en el menú para guardar el sistema en un disco. Los cambios de la sesión en vivo se pierden al apagar.
+
+Puedes elegir los fondos de Skye en /usr/share/backgrounds/skye-daniela desde las preferencias del escritorio.

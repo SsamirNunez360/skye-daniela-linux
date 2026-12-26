@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+# Plasma's X11 session works with Fusion's virtual display and the installer.
+if [ -f /etc/sddm.conf ] && [ -f /usr/share/xsessions/plasmax11.desktop ]; then
+    sed -i 's/^Session=plasma.desktop$/Session=plasmax11.desktop/' /etc/sddm.conf
+fi

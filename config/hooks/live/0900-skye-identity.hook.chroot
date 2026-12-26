@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+
+# live-build temporarily diverts /etc/os-release and restores Debian's symlink.
+# Customize its target so the final symlink resolves to Skye's release metadata.
+dpkg-divert --local --rename --add /usr/lib/os-release
+ln -sfn ../share/skye-daniela/os-release /usr/lib/os-release
