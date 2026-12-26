@@ -4,7 +4,16 @@
 
 El escritorio usa **Skye bajo la aurora** como fondo inicial. El logo de Skye identifica el menú de aplicaciones, la bienvenida y el instalador. Los demás fondos se encuentran en `/usr/share/backgrounds/skye-daniela` y se pueden elegir desde las preferencias del escritorio de Plasma.
 
-## Instalar Aurora
+## Elegir la ISO
+
+| Arquitectura | Equipo | Estado |
+| --- | --- | --- |
+| ARM64 (`aarch64`) | Mac con Apple Silicon, en VMware Fusion | Instalación y arranque desde disco comprobados |
+| AMD64 (`x86_64`) | Laptop o PC de 64 bits con procesador Intel o AMD | En preparación |
+
+Las descargas verificadas se anuncian en [GitHub Releases](https://github.com/SsamirNunez360/skye-daniela-linux/releases).
+
+## Instalar Aurora ARM64 en VMware Fusion
 
 1. En VMware Fusion para Apple Silicon, crea una máquina virtual ARM64 con firmware UEFI, 6 GB de memoria y un disco virtual de al menos 24 GB. Conecta la ISO ARM64 como unidad óptica.
 2. Arranca desde la ISO y selecciona la sesión en vivo. Abre **Instalar Skye Daniela Linux** desde el menú de Plasma.
@@ -22,6 +31,8 @@ sudo apt update
 sudo apt install live-build debootstrap xorriso squashfs-tools
 ./build.sh
 ```
+
+Para construir AMD64 en GitHub, ejecuta el flujo **Construir ISO AMD64** desde la pestaña **Actions**. El flujo usa un entorno x86-64 y comprueba que la imagen incluya entradas de arranque BIOS y UEFI.
 
 La ISO y su suma SHA-256 se guardan en `dist/`. Si falla la construcción, el script indica el directorio de trabajo en `/var/tmp/`.
 

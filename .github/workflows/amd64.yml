@@ -1,0 +1,41 @@
+name: Construir ISO AMD64
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Construir en Debian 13
+        run: |
+          docker run --rm --privileged --platform linux/amd64 \
+            --volume "$PWD:/src" --workdir /src debian:13 \
+            sh -euxc '
+              apt-get update
+              DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+                live-build debootstrap xorriso squashfs-tools ca-certificates
+              ./build.sh
+              cd dist
+              sha256sum -c -- *-amd64.iso.sha256
+              xorriso -indev *-amd64.iso -report_el_torito plain > amd64-arranque.txt
+              cat amd64-arranque.txt
+              grep -Eq "El Torito boot img :.*BIOS" amd64-arranque.txt
+              grep -Eq "El Torito boot img :.*UEFI" amd64-arranque.txt
+            '
+      - uses: actions/upload-artifact@v7
+        with:
+          name: skye-daniela-linux-amd64
+          path: |
+            dist/*-amd64.iso
+            dist/*-amd64.iso.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
