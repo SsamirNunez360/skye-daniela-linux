@@ -1,0 +1,63 @@
+name: Publicar vista previa AMD64
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Identificador de la compilación AMD64
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    if: github.ref == 'refs/heads/main'
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUILD_RUN: ${{ inputs.build_run }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verificar y dividir la ISO
+        run: |
+          [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          source_run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN")
+          source_commit=$(jq -er '
+            select(.conclusion == "success" and .head_branch == "main"
+              and .path == ".github/workflows/amd64.yml") | .head_sha
+          ' <<< "$source_run")
+          [[ "$source_commit" =~ ^[0-9a-f]{40}$ ]]
+          printf 'SOURCE_COMMIT=%s\n' "$source_commit" >> "$GITHUB_ENV"
+
+          gh run download "$BUILD_RUN" --name skye-daniela-linux-amd64 --dir dist
+          cd dist
+          iso=skye-daniela-linux-0.2-amd64.iso
+          sha256sum -c "$iso.sha256"
+          split -b 1500M "$iso" "$iso.part-"
+          test -f "$iso.part-aa" && test -f "$iso.part-ab" && test ! -e "$iso.part-ac"
+          original_digest=$(cut -d ' ' -f 1 "$iso.sha256")
+          reconstructed_digest=$(cat "$iso.part-aa" "$iso.part-ab" | sha256sum | cut -d ' ' -f 1)
+          test "$original_digest" = "$reconstructed_digest"
+      - name: Publicar en GitHub Releases
+        run: |
+          tag=v0.2.0-amd64-preview.1
+          iso=skye-daniela-linux-0.2-amd64.iso
+          gh release create "$tag" --draft --prerelease --target "$SOURCE_COMMIT" \
+            --title 'Skye Daniela Linux 0.2 «Aurora» — AMD64 preliminar' \
+            --notes-file .github/amd64-preview.md
+          gh release upload "$tag" "dist/$iso.part-aa" "dist/$iso.part-ab" "dist/$iso.sha256"
+          release=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq ".[] | select(.tag_name == \"$tag\")")
+          for asset in "$iso.part-aa" "$iso.part-ab" "$iso.sha256"; do
+            local_digest=$(sha256sum "dist/$asset" | cut -d ' ' -f 1)
+            remote_digest=$(jq -er --arg asset "$asset" '
+              .assets[] | select(.name == $asset and .state == "uploaded") | .digest
+            ' <<< "$release")
+            test "$remote_digest" = "sha256:$local_digest"
+          done
+          gh release edit "$tag" --draft=false
