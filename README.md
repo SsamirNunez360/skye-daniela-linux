@@ -8,10 +8,10 @@ El escritorio usa **Skye bajo la aurora** como fondo inicial. El logo de Skye id
 
 | Arquitectura | Equipo | Estado |
 | --- | --- | --- |
-| ARM64 (`aarch64`) | Mac con Apple Silicon, en VMware Fusion | Instalación y arranque desde disco comprobados |
-| AMD64 (`x86_64`) | Laptop o PC de 64 bits con procesador Intel o AMD | En preparación |
+| [ARM64 (`aarch64`)](https://github.com/SsamirNunez360/skye-daniela-linux/releases/tag/v0.2.0) | Mac con Apple Silicon, en VMware Fusion | Instalación y arranque desde disco comprobados |
+| [AMD64 (`x86_64`)](https://github.com/SsamirNunez360/skye-daniela-linux/releases/tag/v0.2.0-amd64-preview.1) | Laptop o PC de 64 bits con procesador Intel o AMD | Edición preliminar. Entradas BIOS y UEFI comprobadas. Prueba en laptop física pendiente |
 
-Las descargas verificadas se anuncian en [GitHub Releases](https://github.com/SsamirNunez360/skye-daniela-linux/releases).
+La ISO AMD64 se descarga en dos partes. Reúne ambas y comprueba la suma SHA-256 siguiendo las instrucciones de su página de descarga antes de preparar el USB de arranque.
 
 ## Instalar Aurora ARM64 en VMware Fusion
 
